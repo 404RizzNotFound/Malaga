@@ -1,5 +1,5 @@
 
-// Hent elementerne fra HTML
+// HENT ELEMENTERNE FRA HTML
 
 const intro = document.getElementById("intro");
 const videoScreen = document.getElementById("video-screen");
@@ -9,59 +9,111 @@ const soundButton = document.getElementById("sound-button");
 const playButton = document.getElementById("play-button");
 
 
-// Funktion til at vise Instagram-profilerne
+// FUNKTION TIL AT VISE MENUKORTET
 
 function showOrders() {
+
+    video.pause();
+
     intro.hidden = true;
     videoScreen.hidden = true;
     orderScreen.hidden = false;
+
+    window.scrollTo(0, 0);
+
 }
 
 
-// TRIN 1: Vis Upsi i 1,5 sekund
+// TRIN 1: VIS INTRO I 1,5 SEKUND
 
 setTimeout(() => {
 
-    intro.hidden = true;
-    videoScreen.hidden = false;
+    // Start fade-out
 
-    // TRIN 2: Start videoen automatisk
+    intro.classList.add("fade-out");
 
-    video.play().catch(() => {
-        soundButton.hidden = true;
-        playButton.hidden = false;
-    });
+
+    // Vent 0,25 sekund på animationen
+
+    setTimeout(() => {
+
+        intro.hidden = true;
+        videoScreen.hidden = false;
+
+
+        // Hvis videoen ikke kan indlæses
+
+        if (video.error) {
+            showOrders();
+            return;
+        }
+
+
+        // TRIN 2: Start videoen automatisk
+
+        video.play().catch(() => {
+
+            if (!videoScreen.hidden) {
+                soundButton.hidden = true;
+                playButton.hidden = false;
+            }
+
+        });
+
+    }, 250);
 
 }, 1500);
 
 
-// Gør det muligt at slå lyden til
+// SLÅ LYDEN TIL
 
 soundButton.addEventListener("click", () => {
+
     video.muted = false;
     soundButton.hidden = true;
+
+    video.play().catch(() => {
+        if (!videoScreen.hidden) {
+            playButton.hidden = false;
+        }
+    });
+
 });
 
 
-// Manuel afspilning, hvis autoplay bliver blokeret
+// MANUEL AFSPILNING HVIS AUTOPLAY BLOKERES
 
 playButton.addEventListener("click", async () => {
+
     video.muted = false;
 
     try {
+
         await video.play();
+
         playButton.hidden = true;
+        soundButton.hidden = true;
+
     } catch {
+
         showOrders();
+
     }
+
 });
 
 
-// TRIN 3: Vis Instagram, når videoen er færdig
+// TRIN 3: VIS MENUKORTET NÅR VIDEOEN SLUTTER
 
 video.addEventListener("ended", showOrders);
 
 
-// Vis Instagram, hvis videoen ikke kan afspilles
+// VIS MENUKORTET HVIS VIDEOEN FEJLER
 
-video.addEventListener("error", showOrders);
+video.addEventListener("error", () => {
+
+    if (!videoScreen.hidden) {
+        showOrders();
+    }
+
+});

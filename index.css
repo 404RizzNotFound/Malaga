@@ -1,0 +1,268 @@
+
+/* GENERELLE INDSTILLINGER */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #111111;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* TRIN 1: INTRO */
+
+#intro {
+    opacity: 1;
+    transition: opacity 0.25s ease-out;
+}
+
+#intro h1 {
+    font-size: clamp(60px, 15vw, 100px);
+    margin: 0;
+}
+
+#intro p {
+    font-size: clamp(22px, 6vw, 35px);
+    font-weight: bold;
+    margin: 12px 0 0;
+}
+
+
+/* FADE-OUT */
+
+#intro.fade-out {
+    opacity: 0;
+}
+
+
+/* TRIN 2: VIDEO */
+
+#video-screen {
+    position: relative;
+    padding: 0;
+    height: 100vh;
+    height: 100dvh;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-button {
+    position: absolute;
+    bottom: 30px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border: 1px solid white;
+    border-radius: 30px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+
+/* TRIN 3: MENUKORT */
+
+#order-screen {
+    justify-content: flex-start;
+    padding: 35px 16px;
+    animation: menuFadeIn 0.5s ease;
+}
+
+.menu {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+}
+
+.menu-label {
+    color: #c8ad85;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.menu h1 {
+    font-size: clamp(26px, 7vw, 36px);
+    line-height: 1.2;
+    margin: 0 0 30px;
+}
+
+
+/* PERSONBOKSE */
+
+.menu-card {
+    background: #222222;
+    border: 1px solid #49433a;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.person-content {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    text-align: left;
+}
+
+
+/* PERSONBILLEDER */
+
+.person-image {
+    width: 40%;
+    min-width: 0;
+    min-height: 180px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    align-self: stretch;
+}
+
+
+/* PERSONOPLYSNINGER */
+
+.person-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.person-info h2 {
+    font-size: 27px;
+    margin: 0 0 12px;
+}
+
+.person-info h3 {
+    font-size: 13px;
+    margin: 10px 0 5px;
+}
+
+.person-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.person-info li {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #dddddd;
+    margin-bottom: 3px;
+}
+
+
+/* PROS OG CONS */
+
+.pros {
+    color: #8bc69a;
+}
+
+.cons {
+    color: #e48c8c;
+}
+
+
+/* INSTAGRAM-KNAPPER */
+
+.order-button {
+    display: block;
+    width: 100%;
+    background: #e9d8bd;
+    color: #171717;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 9px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.order-button:hover {
+    background: #fff0d6;
+    transform: scale(1.02);
+}
+
+.order-button:active {
+    transform: scale(0.98);
+}
+
+
+/* TEKST NEDERST */
+
+.subtitle {
+    color: #aaaaaa;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 28px;
+}
+
+.footer {
+    color: #888888;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 24px;
+}
+
+
+/* FADE-IN AF MENUKORTET */
+
+@keyframes menuFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* TILPASNING TIL SMÅ TELEFONER */
+
+@media (max-width: 360px) {
+
+    .person-content {
+        gap: 10px;
+    }
+
+    .person-info h2 {
+        font-size: 23px;
+    }
+
+    .person-info li {
+        font-size: 11px;
+    }
+
+    .menu-card {
+        padding: 10px;
+    }
+
+}
