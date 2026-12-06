@@ -47,52 +47,22 @@ body {
     margin: 12px 0 0;
 }
 
-
-/* FADE-OUT */
-
 #intro.fade-out {
     opacity: 0;
 }
 
 
-/* TRIN 2: VIDEO */
-
-#video-screen {
-    position: relative;
-    padding: 0;
-    height: 100vh;
-    height: 100dvh;
-}
-
-video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.video-button {
-    position: absolute;
-    bottom: 30px;
-    background: rgba(0, 0, 0, 0.8);
-    color: white;
-    border: 1px solid white;
-    border-radius: 30px;
-    padding: 12px 20px;
-    cursor: pointer;
-}
-
-
-/* TRIN 3: MENUKORT */
+/* TRIN 2: MENUKORT */
 
 #order-screen {
     justify-content: flex-start;
-    padding: 35px 16px;
-    animation: menuFadeIn 0.5s ease;
+    padding: 25px 16px;
+    animation: menuFadeIn 0.4s ease;
 }
 
 .menu {
     width: 100%;
-    max-width: 500px;
+    max-width: 420px;
     margin: auto;
 }
 
@@ -106,58 +76,54 @@ video {
 }
 
 .menu h1 {
-    font-size: clamp(26px, 7vw, 36px);
+    font-size: clamp(24px, 6vw, 32px);
     line-height: 1.2;
-    margin: 0 0 30px;
+    margin: 0 0 22px;
 }
 
 
-/* PERSONBOKSE */
+/* PERSONBOKS */
 
 .menu-card {
     background: #222222;
     border: 1px solid #49433a;
     border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 18px;
+    padding: 15px;
 }
 
-.person-content {
-    display: flex;
-    align-items: stretch;
-    gap: 16px;
+
+/* PERSONBILLEDE */
+
+.person-image {
+    display: block;
+    width: 100%;
+    height: clamp(220px, 65vw, 340px);
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 10px;
+}
+
+
+/* NAVN */
+
+.menu-card h2 {
+    font-size: 32px;
+    margin: 18px 0;
+}
+
+
+/* PROS OG CONS */
+
+.person-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
     text-align: left;
 }
 
-
-/* PERSONBILLEDER */
-
-.person-image {
-    width: 40%;
-    min-width: 0;
-    min-height: 180px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 10px;
-    align-self: stretch;
-}
-
-
-/* PERSONOPLYSNINGER */
-
-.person-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.person-info h2 {
-    font-size: 27px;
-    margin: 0 0 12px;
-}
-
 .person-info h3 {
-    font-size: 13px;
-    margin: 10px 0 5px;
+    font-size: 15px;
+    margin: 0 0 10px;
 }
 
 .person-info ul {
@@ -167,14 +133,11 @@ video {
 }
 
 .person-info li {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     color: #dddddd;
-    margin-bottom: 3px;
+    margin-bottom: 6px;
 }
-
-
-/* PROS OG CONS */
 
 .pros {
     color: #8bc69a;
@@ -185,7 +148,7 @@ video {
 }
 
 
-/* INSTAGRAM-KNAPPER */
+/* INSTAGRAM-KNAP */
 
 .order-button {
     display: block;
@@ -194,10 +157,10 @@ video {
     color: #171717;
     text-decoration: none;
     text-align: center;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: bold;
-    padding: 15px;
-    margin-top: 15px;
+    padding: 17px;
+    margin-top: 20px;
     border-radius: 9px;
     transition: background 0.2s, transform 0.2s;
 }
@@ -218,7 +181,7 @@ video {
     color: #aaaaaa;
     font-size: 12px;
     font-style: italic;
-    margin-top: 28px;
+    margin-top: 22px;
 }
 
 .footer {
@@ -226,7 +189,7 @@ video {
     font-size: 10px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-top: 24px;
+    margin-top: 20px;
 }
 
 
@@ -240,29 +203,6 @@ video {
 
     to {
         opacity: 1;
-    }
-
-}
-
-
-/* TILPASNING TIL SMÅ TELEFONER */
-
-@media (max-width: 360px) {
-
-    .person-content {
-        gap: 10px;
-    }
-
-    .person-info h2 {
-        font-size: 23px;
-    }
-
-    .person-info li {
-        font-size: 11px;
-    }
-
-    .menu-card {
-        padding: 10px;
     }
 
 }
